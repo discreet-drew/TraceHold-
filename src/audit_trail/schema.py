@@ -16,7 +16,7 @@ class Decision(StrEnum):
     DENIED= "denied"
     PROMPTED = "prompted"
 
-@dataclass (frozen=True, kw_only=True)
+@dataclass(frozen=True, kw_only=True)
 class AuditEvent:
     session_id: str
     action_id: str
@@ -31,5 +31,5 @@ class AuditEvent:
     exit_code: int | None = None
     stdout: str | None = None
     stderr: str | None = None
-    prev_hash=str
-    record_hash=str
+    prev_hash: str
+    record_hash: str
