@@ -7,6 +7,8 @@ from datetime import UTC, datetime
 
 from audit_trail.permissions import Policy
 from audit_trail.schema import AuditEvent
+from audit_trail.capture import truncate
+from audit_trail.redact import redact
 
 
 @dataclass
@@ -20,7 +22,7 @@ class Session:
             session_id=self.session_id,
             seq=len(self.events) + 1,
             timestamp=datetime.now(UTC).isoformat(),
-            prev_hash="",  # filled in on Day 4
+            prev_hash="",  
             record_hash="",
             **fields,
         )
