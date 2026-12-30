@@ -1,0 +1,15 @@
+<h2 {% if problem %}class="broken"{% endif %}>Chain: {{ problem or "OK" }}</h2>
+{% for e in events %}
+<article {% if e.decision == "denied" %}class="denied"{% endif %}>
+  <h3>{{ e.seq }}. {{ e.action_type }}, {{ e.phase }}, {{ e.decision }}</h3>
+  <p>{{ e.timestamp[11:19] }} UTC</p>
+  <pre>{{ e.target }}</pre>
+  {% if e.rationale %}<p>Rationale: {{ e.rationale }}</p>{% endif %}
+  {% if e.exit_code is not none %}<p>Exit code: {{ e.exit_code }}</p>{% endif %}
+  {% for name in ["diff", "stdout", "stderr"] %}
+    {% if e[name] %}<p>{{ name }}</p><pre>{{ e[name] }}</pre>{% endif %}
+  {% endfor %}
+</article>
+{% endfor %}
+
+

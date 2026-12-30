@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tracehold</title>
+  <script src="/static/htmx.min.js"></script>
+  <style>
+    body { font-family: system-ui; max-width: 60rem; margin: 2rem auto; }
+    pre { background: #f4f4f4; padding: .5rem; overflow-x: auto; }
+    .denied, .broken { color: #b00020; }
+  </style>
+</head>
+<body>
+  <h1>Tracehold</h1>
+  <ul>
+    {% for s in sessions %}
+    <li>
+      <button hx-get="/sessions/{{ s.session_id }}" hx-target="#timeline">
+        {{ s.session_id[:8] }}
+      </button>
+      {{ s.started_at[:19] }} UTC, {{ s.events }} events
+    </li>
+    {% else %}
+    <li>No sessions yet.</li>
+    {% endfor %}
+  </ul>
+  <div id="timeline"></div>
+</body>
+</html>
+
