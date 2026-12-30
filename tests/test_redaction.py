@@ -14,6 +14,7 @@ GITHUB = "ghp_" + "b" * 36
         ("Authorization: Bearer abc.def-123", "abc.def-123"),
         ("MY_API_KEY=hunter2", "hunter2"),
         ('{"password": "hunter2"}', "hunter2"),
+        ("postgres://admin:hunter2@db/app", "hunter2"),
     ],
 )
 def test_secret_removed(text, secret):

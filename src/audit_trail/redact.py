@@ -8,6 +8,7 @@ PATTERNS = (
     (re.compile(r"\bgh[pousr]_[A-Za-z0-9]{36,}\b"), MASK),
     (re.compile(r"\bsk-[A-Za-z0-9_-]{20,}"), MASK),
     (re.compile(r"(?i)(\bbearer\s+)[A-Za-z0-9._~+/=-]+"), r"\1" + MASK),
+    (re.compile(r"(://[^/\s:@]*:)[^/\s]+(?=@)"), r"\1" + MASK),
     (
         re.compile(r"""(?i)((?:api[_-]?key|token|secret|password)\w*["']?\s*[=:]\s*["']?)[^\s"',&]+"""),
         r"\1" + MASK,
