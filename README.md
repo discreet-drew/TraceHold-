@@ -2,6 +2,8 @@
 
 An append-only, hash-chained audit log for AI coding agent tool calls.
 
+Tracehold is a small audit log for AI coding agent tool calls, written in Python. It wraps tools such as shell commands and file writes, checks them against deny rules, and records what ran, what changed and what came back. Recognised secrets are masked before saving, and records are hash-chained in SQLite so that edits can be detected. You can review sessions from a command line or a simple web timeline. It's a learning project, not a sandbox: it only sees calls routed through it.
+
 ## Architecture
 
 
