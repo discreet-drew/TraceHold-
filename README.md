@@ -6,6 +6,8 @@ An append-only, hash-chained audit log for AI coding agent tool calls.
 
 ```
 
+<img width="1113" height="558" alt="Trace holder System design" src="https://github.com/user-attachments/assets/53caeaa4-30df-4eb6-81e6-8e4c84d8fbd9" />
+
 
 
 ```
